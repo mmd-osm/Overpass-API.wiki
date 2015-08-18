@@ -27,6 +27,20 @@ The following query returned way(271221475) despite not all conditions being ful
 way(271221475) ["addr:city"] ["addr:hamlet"!~"."] [~"^addr:hamlet:.*$"~"."];
 ```
 
+### [Attic: reduce memory consumption](https://github.com/drolbr/Overpass-API/pull/174)
+
+Queries like the following example require a large amount of memory (>3GB). This fix reduces the memory consumption for those cases.
+
+```C
+[date:"2014-09-25T00:00:00Z"]
+[timeout:600];
+area["name:de"="Deutschland"]
+    [boundary=administrative];
+node(area)[railway=switch];
+out count;
+```
+
+
 ### [Multiple user support for (user:..) and (uid:..)](https://github.com/drolbr/Overpass-API/pull/225)
 
 The user filter now supports multiple users:
@@ -55,18 +69,7 @@ Since about a year, regular expressions are also supported for keys. This patch 
 
 This fix corrects an issue with inputset parameter being truncated when converting Overpass QL queries.
 
-### [Attic: reduce memory consumption](https://github.com/drolbr/Overpass-API/pull/174)
 
-Queries like the following example require a large amount of memory (>3GB). This fix reduces the memory consumption for those cases.
-
-```C
-[date:"2014-09-25T00:00:00Z"]
-[timeout:600];
-area["name:de"="Deutschland"]
-    [boundary=administrative];
-node(area)[railway=switch];
-out count;
-```
 
 ### [Extended poly statement](https://github.com/drolbr/Overpass-API/issues/77)
 

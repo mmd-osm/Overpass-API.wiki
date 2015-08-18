@@ -15,6 +15,10 @@ lz4 is used as a standard shared library available on Ubuntu 14.04.
 
 Instead of recreating areas from scratch every few hours, this new script takes advantage of the attic feature and only updates areas, if there's a change in one of the underlying objects. This reduces area creation from 8-10 hours down to 1 hour.
 
+### [Reduced small object creation](https://github.com/drolbr/Overpass-API/issues/196)
+
+Backend optimization to avoid small object creation. Improves query performance by 17-45%
+
 ### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
 
 The following query returned way(271221475) despite not all conditions being fulfilled.
@@ -37,9 +41,7 @@ The poly filter didn't reject invalid lat/lon values, leading to excessive memor
 ```C
 area(poly:"-8.942558144440264 6.700476065356927 -16.994925894319273 2.459750793837504 318.5790026149714 -118.29062980910945");
 ```
-### [Reduced small object creation](https://github.com/drolbr/Overpass-API/issues/196)
 
-Backend optimization to avoid small object creation. Improves query performance by 17-45%
 
 ### [BBox ignores ways with just one node](https://github.com/drolbr/Overpass-API/issues/193)
 

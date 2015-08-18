@@ -6,11 +6,11 @@ This wiki page provides an overview of all available fixes/enhancements availabl
 
 ## List of currently deployed fixes / enhancements
 
-Note: Each headline takes you to the respective Github tikcet with *much* more details.
+Note: Each headline takes you to the respective Github ticket with *much* more details.
 
 ### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
 
-Instead of zlib, this branch uses lz4 for significantly higher throughput performance.
+This branch uses lz4 for significantly higher decompression performance, replacing zlib.
 lz4 is used as a standard shared library available on Ubuntu 14.04.
 
 ### [`around` filter with additional bbox pre-step](https://github.com/drolbr/Overpass-API/pull/167)

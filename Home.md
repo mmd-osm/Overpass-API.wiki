@@ -92,6 +92,8 @@ Example: Benches in a name-less residential area.
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5514424/a47afcfa-8834-11e4-97c4-fac74c212202.png)
 
+*Note: there are still some issues with non-closed ways which need to be fixed.*
+
 ### [New statement `complete`](https://github.com/drolbr/Overpass-API/issues/95)
 
 Originally requested by @jotpe to find streets with the same name, this statement can also be used to get river networks and many others.

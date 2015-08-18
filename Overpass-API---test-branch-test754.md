@@ -1,8 +1,10 @@
-# A bit of an Introduction
+# A brief intro
 
-Besides the main Overpass API instance on overpass-api.de, there's also a development server for testing various Overpass API improvements - without the risk to impact the main instance. Big thanks to Roland for applying for a [FOSSGIS fund (Förderantrag)](https://www.fossgis.de/wiki/F%C3%B6rderantr%C3%A4ge/Overpass_API_2015) and of course to FOSSGIS for approving the additional server. This makes the life of a contributor so much easier! From a hardware point of view, this system is almost identical to the production server, except for the physical storage: it uses slower hard disks instead of faster SSDs.
+Besides the main Overpass API instance on overpass-api.de, there's also a development server for testing various Overpass API improvements - without the risk to impact the main instance. From a hardware point of view, this system is almost identical to the production server, except for the physical storage: it uses slower hard disks instead of faster SSDs.
 
-On this wiki page we will briefly go thorugh all available fixes/enhancements available on my test branch [`test754`](https://github.com/mmd-osm/Overpass-API/tree/test754). The name is a bit arbitrarily chosen, it has no special meaning. It is currently deployed under the URL `http://dev.overpass-api.de/api_mmd/`
+On this wiki page we will briefly go through all available fixes/enhancements available on my test branch [`test754`](https://github.com/mmd-osm/Overpass-API/tree/test754). The name is a bit arbitrarily chosen and has no special meaning. It is currently deployed under the URL `http://dev.overpass-api.de/api_mmd/`
+
+BTW: Big thanks to Roland for applying for a [FOSSGIS fund (Förderantrag)](https://www.fossgis.de/wiki/F%C3%B6rderantr%C3%A4ge/Overpass_API_2015) and of course to FOSSGIS for approving the additional server. This makes the life of a contributor so much easier!
 
 # OK, so what's new?
 
@@ -11,12 +13,13 @@ We take a brief look at all the changes, bug fixes and enhancements. Usually the
 
 ## Performance
 
-Due to an ever growing OSM data volume and of course all the attic data ranging back to September 2012, Roland implemented a backend compression feature to overcome storage constraints. Along with those changes, I started some performance analysis early 2015 and subsequent attempts to improve things a bit. In general performance was an important topic for me and here the new server made reasonable measurements on a planet-scale possible.
+Due to an ever growing OSM data volume and of course all the attic data ranging back to September 2012, Roland decided to implement a backend compression feature to overcome storage constraints. Along with those changes, I started some performance analysis earlier this year. The result of those activities are summarized in this section. In general performance was an important topic for me and here the new server made reasonable measurements on a planet-scale possible.
 
 ### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
 
-This branch uses lz4 for significantly higher decompression performance, replacing zlib.
-lz4 is used as a standard shared library available on Ubuntu 14.04.
+This branch uses lz4 for significantly higher decompression performance, replacing zlib. lz4 was chosen after checking a number available benchmarks. Also the [list of current LZ4 users looked impressive](https://code.google.com/p/lz4/#LZ4_is_used_by) to me.
+
+lz4 is now used as a standard shared library available on Ubuntu 14.04.
 
 ### [`around` filter with additional bbox pre-step](https://github.com/drolbr/Overpass-API/pull/167)
 
@@ -39,8 +42,9 @@ Instead of recreating areas from scratch every few hours, this new script takes 
 Backend optimization to avoid small object creation. Improves query performance by 17-45%
 
 
-
 ## Bug fixes
+
+Bug fixes are mostly very tiny patches.
 
 ### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
 
@@ -64,6 +68,8 @@ This fix corrects an issue with inputset parameter being truncated when converti
 
 
 ## Enhancements
+
+Ideas for enhancements originated in Help OSM threads, Forum posts or by direct input from Users as Github ticket. There are for sure many more ideas out there on the Overpass API Github issue list, some of which seem be highly useful. 
 
 ### [Multiple user support for (user:..) and (uid:..)](https://github.com/drolbr/Overpass-API/pull/225)
 

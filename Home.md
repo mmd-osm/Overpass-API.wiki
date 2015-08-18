@@ -69,7 +69,7 @@ Example:
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 
-### [around statement with bbox support](https://github.com/drolbr/Overpass-API/pull/167)
+### [`around` filter with additional bbox pre-step](https://github.com/drolbr/Overpass-API/pull/167)
 
 Speeds up `around` filter by up to factor 120 for some use cases.
 

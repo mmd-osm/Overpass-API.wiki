@@ -27,7 +27,7 @@ rel(around:10000)['admin_level'='8'];out geom meta;
 
 ### [Delta mode for area creation](https://github.com/drolbr/Overpass-API/issues/141)
 
-Instead of recreating areas from scratch every few hours, this new script takes advantage of the attic feature and only updates areas, if there's a change in one of the underlying objects. This reduces area creation from 8-10 hours down to 1 hour.
+Instead of recreating areas from scratch every few hours, this new script takes advantage of the attic feature and only updates areas, if there's a change in one of the underlying objects since the last area creation. This way, the area creation runtime can be reduced from 8-10 hours down to 1 hour.
 
 ### [Reduced small object creation](https://github.com/drolbr/Overpass-API/issues/196)
 

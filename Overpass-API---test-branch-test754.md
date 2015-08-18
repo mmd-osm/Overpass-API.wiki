@@ -38,18 +38,7 @@ Instead of recreating areas from scratch every few hours, this new script takes 
 
 Backend optimization to avoid small object creation. Improves query performance by 17-45%
 
-### [Attic: reduce memory consumption](https://github.com/drolbr/Overpass-API/pull/174)
 
-Queries like the following example require a large amount of memory (>3GB). This fix reduces the memory consumption for those cases.
-
-```C
-[date:"2014-09-25T00:00:00Z"]
-[timeout:600];
-area["name:de"="Deutschland"]
-    [boundary=administrative];
-node(area)[railway=switch];
-out count;
-```
 
 ## Bug fixes
 
@@ -118,6 +107,19 @@ Additional safeguard to prevent excessive memory usage for some queries.
 ### [Kill my queries now really killing my query](https://github.com/drolbr/Overpass-API/issues/214)
 
 Previously, `kill_my_queries` did not have any effect anymore, the query just continued on the server. This patch now really kills the query via `kill -9`.
+
+### [Attic: reduce memory consumption](https://github.com/drolbr/Overpass-API/pull/174)
+
+Queries like the following example require a large amount of memory (>3GB). This fix reduces the memory consumption for those cases.
+
+```C
+[date:"2014-09-25T00:00:00Z"]
+[timeout:600];
+area["name:de"="Deutschland"]
+    [boundary=administrative];
+node(area)[railway=switch];
+out count;
+```
 
 ### [Support of Perl Regular expressions](https://github.com/drolbr/Overpass-API/issues/146)
 

@@ -1,14 +1,17 @@
-# Introduction
+# A bit of an Introduction
 
-Besides the main Overpass API instance on overpass-api.de, there's also a development server for testing various versions. From a hardware point of view, this system is almost identical to the production server, except for the physical storage: it uses slower hard disks instead of SSDs.
+Besides the main Overpass API instance on overpass-api.de, there's also a development server for testing various Overpass API improvements - without the risk to impact the main instance. Big thanks to Roland for applying for a [FOSSGIS fund (Förderantrag)](https://www.fossgis.de/wiki/F%C3%B6rderantr%C3%A4ge/Overpass_API_2015) and of course to FOSSGIS for approving the additional server. This makes the life of a contributor so much easier! From a hardware point of view, this system is almost identical to the production server, except for the physical storage: it uses slower hard disks instead of faster SSDs.
 
-This wiki page provides an overview of all available fixes/enhancements available on mmd's test branch `test754`. It is currently deployed under the URL `http://dev.overpass-api.de/api_mmd/`
+On this wiki page we will briefly go thorugh all available fixes/enhancements available on my test branch `[test754](https://github.com/mmd-osm/Overpass-API/tree/test754)`. The name is a bit arbitrarily chosen, it has no special meaning. It is currently deployed under the URL `http://dev.overpass-api.de/api_mmd/`
 
-# List of currently deployed fixes / enhancements
+# OK, so what's new?
 
-Note: Each headline takes you to the respective Github ticket with *much* more details.
+We take a brief look at all the changes, bug fixes and enhancements. Usually the link in the headline takes you to the Github issue (which has lots of additional detail to read on) or in some cases only a development branch.
+
 
 ## Performance
+
+Due to an ever growing OSM data volume and of course all the attic data ranging back to September 2012, Roland implemented a backend compression feature to overcome storage constraints. Along with those changes, I started some performance analysis early 2015 and subsequent attempts to improve things a bit. In general performance was an important topic for me and here the new server made reasonable measurements on a planet-scale possible.
 
 ### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
 
@@ -17,9 +20,9 @@ lz4 is used as a standard shared library available on Ubuntu 14.04.
 
 ### [`around` filter with additional bbox pre-step](https://github.com/drolbr/Overpass-API/pull/167)
 
-Speeds up `around` filter by up to factor 120 for some use cases.
+The bounding box approach is a pre step for the great circle distance calculation (which tends to be a bit expensive). For each object - be it a node, a way or a relation - a bounding box is now computed first. If different bounding boxes don't intersect (which is very cheap to calculate), there's no chance that any node, segment or way will intersect. By discarding some bboxes in a pair wise check, we're able to get some nice speed up: 
 
-Example: (211 minutes before, 1.75 minutes now)
+Example: (211 minutes before, less than 2 minutes now -> factor 120)
 
 ```C
 [timeout:3600];

@@ -6,6 +6,11 @@ This wiki page provides an overview of all available fixes/enhancements availabl
 
 ## List of currently deployed fixes / enhancements
 
+### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
+
+Instead of zlib, this branch uses lz4 for significantly higher throughput performance.
+lz4 is used as a standard shared library available on Ubuntu 14.04.
+
 ### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
 
 The following query returned way(271221475) despite not all conditions being fulfilled.
@@ -80,6 +85,14 @@ Example: (211 minutes before, 1.75 minutes now)
 rel[name="Ille-et-Vilaine"][boundary=administrative];
 rel(around:10000)['admin_level'='8'];out geom meta;
 ```
+
+### [Limit available maximum query memory via .htaccess](https://github.com/drolbr/Overpass-API/issues/222#issuecomment-119260619)
+
+Additional safeguard to prevent excessive memory usage for some queries.
+
+### [Kill my queries now really killing my query](https://github.com/drolbr/Overpass-API/issues/214)
+
+Previously, `kill_my_queries` did not have any effect anymore, the query just continued on the server. This patch now really kills the query via `kill -9`.
 
 
 ## How to test this version

@@ -1,12 +1,14 @@
-# Overpass API - mmd's test branch test754
+# Introduction
 
 Besides the main Overpass API instance on overpass-api.de, there's also a development server for testing various versions. From a hardware point of view, this system is almost identical to the production server, except for the physical storage: it uses slower hard disks instead of SSDs.
 
 This wiki page provides an overview of all available fixes/enhancements available on mmd's test branch `test754`. It is currently deployed under the URL `http://dev.overpass-api.de/api_mmd/`
 
-## List of currently deployed fixes / enhancements
+# List of currently deployed fixes / enhancements
 
 Note: Each headline takes you to the respective Github ticket with *much* more details.
+
+## Performance
 
 ### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
 
@@ -46,6 +48,8 @@ node(area)[railway=switch];
 out count;
 ```
 
+## Bug fixes
+
 ### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
 
 The following query returned way(271221475) despite not all conditions being fulfilled.
@@ -54,6 +58,20 @@ The following query returned way(271221475) despite not all conditions being ful
 way(271221475) ["addr:city"] ["addr:hamlet"!~"."] [~"^addr:hamlet:.*$"~"."];
 ```
 
+### [BBox ignores ways with just one node](https://github.com/drolbr/Overpass-API/issues/193)
+
+Technically possible, although semantically questionable, OSM ways can only have a single node. Previously, Overpass API didn't return those ways when using a bbox filter.
+
+### [Case (in)sensitivity on key regexes](https://github.com/drolbr/Overpass-API/issues/182)
+
+Since about a year, regular expressions are also supported for keys. This patch enables the use of case-insensitive searches for that case.
+
+### [Fix in QL conversion](https://github.com/drolbr/Overpass-API/issues/183)
+
+This fix corrects an issue with inputset parameter being truncated when converting Overpass QL queries.
+
+
+## Enhancements
 
 ### [Multiple user support for (user:..) and (uid:..)](https://github.com/drolbr/Overpass-API/pull/225)
 
@@ -69,20 +87,6 @@ The poly filter didn't reject invalid lat/lon values, leading to excessive memor
 ```C
 area(poly:"-8.942558144440264 6.700476065356927 -16.994925894319273 2.459750793837504 318.5790026149714 -118.29062980910945");
 ```
-
-
-### [BBox ignores ways with just one node](https://github.com/drolbr/Overpass-API/issues/193)
-
-Technically possible, although semantically questionable, OSM ways can only have a single node. Previously, Overpass API didn't return those ways when using a bbox filter.
-
-### [Case (in)sensitivity on key regexes](https://github.com/drolbr/Overpass-API/issues/182)
-
-Since about a year, regular expressions are also supported for keys. This patch enables the use of case-insensitive searches for that case.
-
-### [Fix in QL conversion](https://github.com/drolbr/Overpass-API/issues/183)
-
-This fix corrects an issue with inputset parameter being truncated when converting Overpass QL queries.
-
 
 ### [Extended poly statement](https://github.com/drolbr/Overpass-API/issues/77)
 
@@ -102,6 +106,7 @@ Example: starting with a river, automatically retrieve all directly connected st
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 
+## Miscellaneous 
 
 ### [Limit available maximum query memory via .htaccess](https://github.com/drolbr/Overpass-API/issues/222#issuecomment-119260619)
 
@@ -118,7 +123,7 @@ Previously, `kill_my_queries` did not have any effect anymore, the query just co
 This patch switches regular expression handling to Perl regular expressions (PCRE), allowing negative look-ahead, instead of POSIX regular expressions.
 
 
-## How to test this version
+# How to test this version
 
 In overpass turbo, either add the following line to your Overpass QL
 

@@ -96,7 +96,7 @@ Example: Benches in a name-less residential area.
 
 Originally requested by @jotpe to find streets with the same name, this statement can also be used to get river networks and many others.
 
-Example: starting with a river, automatically retrieve all directly connected streams: http://overpass-turbo.eu/s/b0F
+Example: starting with a river, automatically retrieve all directly connected streams: http://overpass-turbo.eu/s/b14
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 

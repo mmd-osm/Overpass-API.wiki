@@ -94,9 +94,9 @@ Example: Benches in a name-less residential area.
 
 ### [New statement `complete`](https://github.com/drolbr/Overpass-API/issues/95)
 
-Starting with a river, automatically retrieve all directly connected streams: 
+Originally requested by @jotpe to find streets with the same name, this statement can also be used to get river networks and many others.
 
-Example: http://overpass-turbo.eu/s/b0F
+Example: starting with a river, automatically retrieve all directly connected streams: http://overpass-turbo.eu/s/b0F
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 

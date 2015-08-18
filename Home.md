@@ -103,6 +103,12 @@ Additional safeguard to prevent excessive memory usage for some queries.
 
 Previously, `kill_my_queries` did not have any effect anymore, the query just continued on the server. This patch now really kills the query via `kill -9`.
 
+### [Support of Perl Regular expressions](https://github.com/drolbr/Overpass-API/issues/146)
+
+**Experimental**
+
+This patch switches regular expression handling to Perl regular expressions (PCRE), allowing negative look-ahead, instead of POSIX regular expressions.
+
 
 ## How to test this version
 

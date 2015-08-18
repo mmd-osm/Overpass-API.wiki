@@ -6,6 +6,23 @@ This wiki page provides an overview of all available fixes/enhancements availabl
 
 ## List of currently deployed fixes / enhancements
 
+### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
+
+The following query returned way(271221475) despite not all conditions being fulfilled.
+
+```C
+way(271221475) ["addr:city"] ["addr:hamlet"!~"."] [~"^addr:hamlet:.*$"~"."];
+```
+
+### [Multiple user support for (user:..) and (uid:..)](https://github.com/drolbr/Overpass-API/pull/225)
+
+The user filter now supports multiple users:
+
+```C
+node.newnodes(user:Nakaner, "Nakaner-repair", bigbug21, mapper999);
+```
+
+
 ## How to test this version
 
 In overpass turbo, either add the following line to your Overpass QL
@@ -14,4 +31,5 @@ In overpass turbo, either add the following line to your Overpass QL
 
   -- or --
 
-switch to the dev instance by setting the server URL to: http://dev.overpass-api.de/api_mmd/
+switch to the dev instance by setting the server URL to: 
+ `http://dev.overpass-api.de/api_mmd/`

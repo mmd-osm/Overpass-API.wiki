@@ -57,7 +57,17 @@ node(area)[railway=switch];
 out count;
 ```
 
+### Extended poly statement (https://github.com/drolbr/Overpass-API/issues/77)
 
+Example: Benches in a name-less residential area.
+
+![](https://cloud.githubusercontent.com/assets/5842757/5514424/a47afcfa-8834-11e4-97c4-fac74c212202.png)
+
+### New statement `complete` (https://github.com/drolbr/Overpass-API/issues/95)
+
+Example:
+
+![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 
 
 ## How to test this version

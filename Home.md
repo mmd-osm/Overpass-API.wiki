@@ -13,6 +13,18 @@ Note: Each headline takes you to the respective Github tikcet with *much* more d
 Instead of zlib, this branch uses lz4 for significantly higher throughput performance.
 lz4 is used as a standard shared library available on Ubuntu 14.04.
 
+### [`around` filter with additional bbox pre-step](https://github.com/drolbr/Overpass-API/pull/167)
+
+Speeds up `around` filter by up to factor 120 for some use cases.
+
+Example: (211 minutes before, 1.75 minutes now)
+
+```C
+[timeout:3600];
+rel[name="Ille-et-Vilaine"][boundary=administrative];
+rel(around:10000)['admin_level'='8'];out geom meta;
+```
+
 ### [Delta mode for area creation](https://github.com/drolbr/Overpass-API/issues/141)
 
 Instead of recreating areas from scratch every few hours, this new script takes advantage of the attic feature and only updates areas, if there's a change in one of the underlying objects. This reduces area creation from 8-10 hours down to 1 hour.
@@ -72,10 +84,9 @@ Since about a year, regular expressions are also supported for keys. This patch 
 This fix corrects an issue with inputset parameter being truncated when converting Overpass QL queries.
 
 
-
 ### [Extended poly statement](https://github.com/drolbr/Overpass-API/issues/77)
 
-Currently, area creation is mainly driven by certain hard-coded extraction rules, making it difficult to find an object inside an area, if that area hasn't been created in the first place. The extended poly statement tries to close this gap by re-using existing (closed) ways and converting them to an temporary area on the fly. 
+Currently, area creation is mainly driven by certain hard-coded extraction rules, making it difficult to find an object inside an area, if that area hasn't been created in the first place. The extended poly statement tries to close this gap by re-using existing (closed) ways and converting them to a temporary area on the fly. 
 
 Example: Benches in a name-less residential area.
 
@@ -87,17 +98,6 @@ Example:
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 
-### [`around` filter with additional bbox pre-step](https://github.com/drolbr/Overpass-API/pull/167)
-
-Speeds up `around` filter by up to factor 120 for some use cases.
-
-Example: (211 minutes before, 1.75 minutes now)
-
-```C
-[timeout:3600];
-rel[name="Ille-et-Vilaine"][boundary=administrative];
-rel(around:10000)['admin_level'='8'];out geom meta;
-```
 
 ### [Limit available maximum query memory via .htaccess](https://github.com/drolbr/Overpass-API/issues/222#issuecomment-119260619)
 

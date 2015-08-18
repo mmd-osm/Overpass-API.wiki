@@ -34,7 +34,30 @@ Backend optimization to avoid small object creation. Improves query performance 
 
 ### [BBox ignores ways with just one node](https://github.com/drolbr/Overpass-API/issues/193)
 
-Technically possible, although semantically questionable, OSM ways can only have a single node. Previously, Overpass API didn't return those ways when used along with a bbox filter.
+Technically possible, although semantically questionable, OSM ways can only have a single node. Previously, Overpass API didn't return those ways when using a bbox filter.
+
+### [Case (in)sensitivity on key regexes](https://github.com/drolbr/Overpass-API/issues/182)
+
+Since about a year, regular expressions are also supported for keys. This patch enables the use of case-insensitive searches for that case.
+
+### [Fix in QL conversion](https://github.com/drolbr/Overpass-API/issues/183)
+
+This fix corrects an issue with inputset parameter being truncated when converting Overpass QL queries.
+
+### [Attic: reduce memory consumption](https://github.com/drolbr/Overpass-API/pull/174)
+
+Queries like the following example require a large amount of memory (>3GB). This fix reduces the memory consumption for those cases.
+
+```C
+[date:"2014-09-25T00:00:00Z"]
+[timeout:600];
+area["name:de"="Deutschland"]
+    [boundary=administrative];
+node(area)[railway=switch];
+out count;
+```
+
+
 
 
 ## How to test this version

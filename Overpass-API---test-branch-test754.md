@@ -17,7 +17,7 @@ Due to an ever growing OSM data volume and of course all the attic data ranging 
 
 ### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
 
-This branch uses lz4 for significantly higher decompression performance, replacing zlib. lz4 was chosen after checking a number available benchmarks. Also the [list of current LZ4 users looked impressive](https://code.google.com/p/lz4/#LZ4_is_used_by) to me.
+This branch uses lz4 for significantly higher decompression performance, replacing zlib. lz4 was chosen after checking a number of available benchmarks. Also the [list of current LZ4 users looked impressive](https://code.google.com/p/lz4/#LZ4_is_used_by) to me.
 
 lz4 is now used as a standard shared library available on Ubuntu 14.04.
 

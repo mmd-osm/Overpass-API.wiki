@@ -73,6 +73,8 @@ This fix corrects an issue with inputset parameter being truncated when converti
 
 ### [Extended poly statement](https://github.com/drolbr/Overpass-API/issues/77)
 
+Currently, area creation is mainly driven by certain hard-coded extraction rules, making it difficult to find an object inside an area, if that area hasn't been created in the first place. The extended poly statement tries to close this gap by re-using existing (closed) ways and converting them to an temporary area on the fly. 
+
 Example: Benches in a name-less residential area.
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5514424/a47afcfa-8834-11e4-97c4-fac74c212202.png)

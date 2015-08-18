@@ -94,7 +94,9 @@ Example: Benches in a name-less residential area.
 
 ### [New statement `complete`](https://github.com/drolbr/Overpass-API/issues/95)
 
-Example:
+Starting with a river, automatically retrieve all directly connected streams: 
+
+Example: http://overpass-turbo.eu/s/b0F
 
 ![](https://cloud.githubusercontent.com/assets/5842757/5426940/e1adb27e-837b-11e4-9d28-96c953277814.png)
 

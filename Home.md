@@ -11,6 +11,10 @@ This wiki page provides an overview of all available fixes/enhancements availabl
 Instead of zlib, this branch uses lz4 for significantly higher throughput performance.
 lz4 is used as a standard shared library available on Ubuntu 14.04.
 
+### [Delta mode for area creation](https://github.com/drolbr/Overpass-API/issues/141)
+
+Instead of recreating areas from scratch every few hours, this new script takes advantage of the attic feature and only updates areas, if there's a change in one of the underlying objects. This reduces area creation from 8-10 hours down to 1 hour.
+
 ### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
 
 The following query returned way(271221475) despite not all conditions being fulfilled.

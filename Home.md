@@ -21,6 +21,20 @@ The user filter now supports multiple users:
 ```C
 node.newnodes(user:Nakaner, "Nakaner-repair", bigbug21, mapper999);
 ```
+### [Validation checks for poly statement](https://github.com/drolbr/Overpass-API/issues/158)
+
+The poly filter didn't reject invalid lat/lon values, leading to excessive memory usage.
+
+```C
+area(poly:"-8.942558144440264 6.700476065356927 -16.994925894319273 2.459750793837504 318.5790026149714 -118.29062980910945");
+```
+### [Reduced small object creation](https://github.com/drolbr/Overpass-API/issues/196)
+
+Backend optimization to avoid small object creation. Improves query performance by 17-45%
+
+### [BBox ignores ways with just one node](https://github.com/drolbr/Overpass-API/issues/193)
+
+Technically possible, although semantically questionable, OSM ways can only have a single node. Previously, Overpass API didn't return those ways when used along with a bbox filter.
 
 
 ## How to test this version

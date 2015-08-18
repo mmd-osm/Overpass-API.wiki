@@ -6,6 +6,8 @@ This wiki page provides an overview of all available fixes/enhancements availabl
 
 ## List of currently deployed fixes / enhancements
 
+Note: Each headline takes you to the respective Github tikcet with *much* more details.
+
 ### [LZ4 backend compression](https://github.com/mmd-osm/Overpass-API/tree/compression_lz4)
 
 Instead of zlib, this branch uses lz4 for significantly higher throughput performance.
@@ -19,14 +21,6 @@ Instead of recreating areas from scratch every few hours, this new script takes 
 
 Backend optimization to avoid small object creation. Improves query performance by 17-45%
 
-### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
-
-The following query returned way(271221475) despite not all conditions being fulfilled.
-
-```C
-way(271221475) ["addr:city"] ["addr:hamlet"!~"."] [~"^addr:hamlet:.*$"~"."];
-```
-
 ### [Attic: reduce memory consumption](https://github.com/drolbr/Overpass-API/pull/174)
 
 Queries like the following example require a large amount of memory (>3GB). This fix reduces the memory consumption for those cases.
@@ -38,6 +32,14 @@ area["name:de"="Deutschland"]
     [boundary=administrative];
 node(area)[railway=switch];
 out count;
+```
+
+### [Mixed regular expressions](https://github.com/drolbr/Overpass-API/issues/192)
+
+The following query returned way(271221475) despite not all conditions being fulfilled.
+
+```C
+way(271221475) ["addr:city"] ["addr:hamlet"!~"."] [~"^addr:hamlet:.*$"~"."];
 ```
 
 

@@ -145,3 +145,7 @@ In overpass turbo, either add the following line to your Overpass QL
 switch to the dev instance by setting the server URL to: 
 
  `http://dev.overpass-api.de/api_mmd/`
+
+# Restrictions
+
+* Database was built based on planet file `planet-150323.osm.pbf` and subsequent minutely updates. As a consequence `[date:...`] and similar attic function will probably not return meaningful data before March 23rd 2015 on this specific instance (by contrast the main Overpass API instance holds all object versions back to the license change in September 2012).

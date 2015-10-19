@@ -73,7 +73,7 @@ Ideas for enhancements originated in Help OSM threads, Forum posts or by direct 
 
 ### [Simplified query syntax for non-existent tags](https://github.com/drolbr/Overpass-API/issues/132)
 
-Instead of `[key !~ ".*]` you can now simply write `[!key]`.
+Instead of `[key !~ ".*"]` you can now simply write `[!key]`.
 
 Example: http://overpass-turbo.eu/s/c5I
 

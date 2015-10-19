@@ -71,6 +71,12 @@ This fix corrects an issue with inputset parameter being truncated when converti
 
 Ideas for enhancements originated in Help OSM threads, Forum posts or by direct input from Users as Github ticket. There are for sure many more ideas out there on the Overpass API Github issue list, some of which seem be highly useful. 
 
+### [Simplified query syntax for non-existent tags](https://github.com/drolbr/Overpass-API/issues/132)
+
+Instead of `[key !~ ".*]` you can now simply write `[!key]`.
+
+Example: http://overpass-turbo.eu/s/c5I
+
 ### [Multiple user support for (user:..) and (uid:..)](https://github.com/drolbr/Overpass-API/pull/225)
 
 The user filter now supports multiple users:

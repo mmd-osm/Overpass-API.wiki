@@ -41,6 +41,10 @@ Instead of recreating areas from scratch every few hours, this new script takes 
 
 Backend optimization to avoid small object creation. Improves query performance by 17-45%
 
+### [out meta in foreach loop](https://github.com/drolbr/Overpass-API/issues/165)
+
+Avoid reading full user details from disk for each `foreach` iteration. Significant speedups.
+
 
 ## Bug fixes
 

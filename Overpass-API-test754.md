@@ -49,6 +49,7 @@ Avoid reading full user details from disk for each `foreach` iteration. Signific
 
 Encoding all ways' nodes in varying integer encoding and delta diffs is already in use today for the widely adopted .osm.pbf (Protocol Buffer Format) file format. This patch provides a similar compression to Overpass API and reduces the respective information on a planet wide scale from 30 GB to about 7 GB (uncompressed figures). 
 
+_Note: Due to the file format change, this patch is currently merged into a different branch for testing: https://github.com/mmd-osm/Overpass-API/tree/test_way_diffs_
 
 ## Bug fixes
 

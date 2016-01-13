@@ -45,6 +45,10 @@ Backend optimization to avoid small object creation. Improves query performance 
 
 Avoid reading full user details from disk for each `foreach` iteration. Significant speedups.
 
+### [Way_Skeleton: reduce size of nds](https://github.com/drolbr/Overpass-API/issues/248)
+
+Encoding all ways' nodes in varying integer encoding and delta diffs is already in use today for the widely adopted .osm.pbf (Protocol Buffer Format) file format. This patch provides a similar compression to Overpass API and reduces the respective information on a planet wide scale from 30 GB to about 7 GB (uncompressed figures). 
+
 
 ## Bug fixes
 

@@ -1,6 +1,6 @@
-1. In Chrome, download Extension Switcheroo Redirector 1.33
+1. In Chrome, download Extension **Switcheroo Redirector 1.33**
 
-2. Enable URL replacement
+2. Enable URL replacement in this extension to redirect traffic to the test instance.
 * From: `http://overpass-api.de/api/`
 * To:   `http://dev.overpass-api.de/api_mmd/`
 

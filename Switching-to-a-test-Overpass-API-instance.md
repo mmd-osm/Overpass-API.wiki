@@ -8,6 +8,7 @@ https is also supported:
 * From: `https://overpass-api.de/api/`
 * To:   `https://dev.overpass-api.de/api_mmd/`
 
+Make sure the redirect is enable by clicking on the checkbox. Redirects can be disabled at any time by unchecking each rule.
 
 3. Done. 
 

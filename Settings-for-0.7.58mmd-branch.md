@@ -123,7 +123,7 @@ while [[ true ]]; do
 
 ### apply_osc_to_db.sh
 
-```
+```sh
 
 #!/usr/bin/env bash
 

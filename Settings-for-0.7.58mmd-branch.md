@@ -44,6 +44,9 @@ calling interpreter via FastCGI
 socket=unix:///var/run/interpreter.socket
 socket_owner=www-data
 socket_mode=0660
+environment=
+    OVERPASS_FCGI_MAX_REQUESTS=1000,
+    OVERPASS_FCGI_MAX_ELAPSED_TIME=900
 command=/srv/osm3s/cgi-bin/interpreter
 numprocs=12
 #command=valgrind --tool=memcheck --leak-check=full --log-file=/tmp/MyAppValgrind.log /srv/osm3s/cgi-bin/interpreter
